@@ -1,0 +1,47 @@
+{
+    "manifest_version": 3,
+    "name": "Tab Saver — Session Manager",
+    "version": "0.1.0",
+    "description": "Save, restore, and manage tab sessions. Simple and fast.",
+    "action":
+        {
+            "default_title": "Tab Saver",
+            "default_popup": "html/popup.html"
+        },
+    "background":
+        {
+            "service_worker": "js/background.js"
+        },
+    "permissions":
+        [
+            "tabs",
+            "storage"
+        ],
+    "icons": {
+        "16": "assets/icons/icon_16x16.png",
+        "32": "assets/icons/icon_32x32.png",
+        "48": "assets/icons/icon_48x48.png",
+        "128": "assets/icons/icon_128x128.png"
+    },
+    "commands": {
+        "save-session": {
+            "suggested_key":
+                {
+                    "default": "Alt+S"
+                },
+            "description": "Save all tabs in the current window"
+        },
+        "restore-last-session": {
+            "suggested_key":
+                {
+                    "default": "Alt+R"
+                },
+          "description": "Restore the most recently saved session"
+        }
+    },
+    "options_ui":
+        {
+            "page": "html/options.html",
+            "open_in_tab": true
+        }
+}
